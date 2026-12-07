@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Spot | Your Little Space</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="login-mode">
+
+    <!-- LOGIN PAGE -->
+
+    <div class="login-box" id="loginBox">
+
+        <div class="logo">Soft Spot <span>♡</span></div>
+        <div class="login-icon">☁</div>
+
+        <h1>Welcome back!</h1>
+        <p class="description">Your little space to find your people.</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email"
+                       placeholder="you@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-box">
+                    <input type="password" id="password"
+                           placeholder="Enter your password" required>
+                    <button type="button" id="togglePassword">Show</button>
+                </div>
+            </div>
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox" id="remember">
+                    Remember me
+                </label>
+                <a href="#" id="forgotPassword">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="primary-btn login-btn">
+                Log In ♡
+            </button>
+
+        </form>
+
+        <div class="divider"><span>or</span></div>
+
+        <p class="signup">
+            New to Soft Spot?
+            <a href="#" id="signupLink">Create an account</a>
+        </p>
+
+        <p class="footer-text">A safe little space to be yourself. ♡</p>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="dashboard" id="dashboard" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">Soft Spot <span>♡</span></div>
+            <p class="sidebar-caption">YOUR LITTLE CORNER</p>
+
+            <nav class="navigation">
+
+                <a href="#" class="nav-link active" data-page="home">
+                    🏠 Home
+                </a>
+
+                <a href="#" class="nav-link" data-page="explore">
+                    🔎 Explore People
+                </a>
+
+                <a href="#" class="nav-link" data-page="study">
+                    📚 Study Buddies
+                </a>
+
+                <a href="#" class="nav-link" data-page="hangouts">
+                    ☕ Quiet Hangouts
+                </a>
+
+                <a href="#" class="nav-link" data-page="activities">
+                    🎨 Activities
+                </a>
+
+                <a href="#" class="nav-link" data-page="messages">
+                    💌 Messages
+                </a>
+
+                <a href="#" class="nav-link" data-page="vibe">
+                    ✨ Find Your Vibe
+                </a>
+
+                <a href="#" class="nav-link" data-page="profile">
+                    👤 My Profile
+                </a>
+
+            </nav>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                ↪ Log Out
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- HOME -->
+
+            <section class="page-section" id="home">
+
+                <div class="welcome-banner">
+                    <p class="small-heading">WELCOME TO YOUR LITTLE SPACE</p>
+
+                    <h1>Hey, <span id="welcomeName">there</span>! ♡</h1>
+
+                    <p>
+                        Find your people, enjoy your comfort zone
+                        and be yourself.
+                    </p>
+
+                    <button class="primary-btn" type="button"
+                            data-go="vibe">
+                        Find Your Vibe ✨
+                    </button>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Your little world ♡</h2>
+                    <p>Explore what Soft Spot has for you.</p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔎</div>
+                        <h3>Explore People</h3>
+                        <p>Meet people with similar interests.</p>
+                        <button type="button" data-go="explore">
+                            Explore →
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Study Buddies</h3>
+                        <p>Find someone to study with.</p>
+                        <button type="button" data-go="study">
+                            Discover →
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">☕</div>
+                        <h3>Quiet Hangouts</h3>
+                        <p>Enjoy peaceful moments together.</p>
+                        <button type="button" data-go="hangouts">
+                            Discover →
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3>Find Your Vibe</h3>
+                        <p>Discover your friendship personality.</p>
+                        <button type="button" data-go="vibe">
+                            Take Quiz →
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="home-note">
+                    <h3>A little reminder ☁</h3>
+                    <p>
+                        You don't have to be loud to be noticed.
+                        Your people will appreciate you just as you are.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- EXPLORE PEOPLE -->
+
+            <section class="page-section" id="explore" hidden>
+
+                <div class="page-heading">
+                    <p class="small-heading">MEET YOUR PEOPLE</p>
+                    <h1>Explore People ♡</h1>
+                    <p>Find someone who shares your interests.</p>
+                </div>
+
+                <input type="search" id="peopleSearch"
+                       class="search-input"
+                       placeholder="Search by name or interest...">
+
+                <div class="people-grid" id="explorePeople">
+
+                    <div class="person-card"
+                         data-search="maya books reading cozy quiet">
+
+                        <div class="person-avatar">🌷</div>
+                        <h3>Maya, 20</h3>
+                        <p>Loves books, cafés and peaceful conversations.</p>
+                        <span class="person-tag">Book Lover</span>
+                        <button type="button" class="connect-btn">
+                            Say Hello ♡
+                        </button>
+                    </div>
+
+                    <div class="person-card"
+                         data-search="aarav music travel adventure">
+
+                        <div class="person-avatar">🌿</div>
+                        <h3>Aarav, 21</h3>
+                        <p>Enjoys music, travelling and exploring new places.</p>
+                        <span class="person-tag">Explorer</span>
+                        <button type="button" class="connect-btn">
+                            Say Hello ♡
+                        </button>
+                    </div>
+
+                    <div class="person-card"
+                         data-search="sara art photography creative">
+
+                        <div class="person-avatar">🎀</div>
+                        <h3>Sara, 20</h3>
+                        <p>Loves art, photography and making playlists.</p>
+                        <span class="person-tag">Creative Soul</span>
+                        <button type="button" class="connect-btn">
+                            Say Hello ♡
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="noPeople" class="empty-message" hidden>
+                    No people found. Try another search. ♡
+                </p>
+
+            </section>
+
+
+            <!-- STUDY BUDDIES -->
+
+            <section class="page-section" id="study" hidden>
+
+                <div class="page-heading">
+                    <p class="small-heading">LEARN TOGETHER</p>
+                    <h1>Study Buddies 📚</h1>
+                    <p>Find a friendly face for your study sessions.</p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📖</div>
+                        <h3>Quiet Study</h3>
+                        <p>Study peacefully with someone beside you.</p>
+                        <button type="button" class="study-btn">
+                            Join Interest
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💻</div>
+                        <h3>Online Study</h3>
+                        <p>Find someone for an online study session.</p>
+                        <button type="button" class="study-btn">
+                            Join Interest
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Assignment Partners</h3>
+                        <p>Share ideas and motivate each other.</p>
+                        <button type="button" class="study-btn">
+                            Join Interest
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUIET HANGOUTS -->
+
+            <section class="page-section" id="hangouts" hidden>
+
+                <div class="page-heading">
+                    <p class="small-heading">SLOW DAYS, GOOD COMPANY</p>
+                    <h1>Quiet Hangouts ☕</h1>
+                    <p>Sometimes the best plans are the simplest ones.</p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">☕</div>
+                        <h3>Café Time</h3>
+                        <p>Enjoy coffee and comfortable conversations.</p>
+                        <button type="button" class="hangout-btn">
+                            I'm Interested
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Bookstore Visit</h3>
+                        <p>Explore books and share recommendations.</p>
+                        <button type="button" class="hangout-btn">
+                            I'm Interested
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🌳</div>
+                        <h3>Nature Walk</h3>
+                        <p>Take a peaceful walk and enjoy the outdoors.</p>
+                        <button type="button" class="hangout-btn">
+                            I'm Interested
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACTIVITIES -->
+
+            <section class="page-section" id="activities" hidden>
+
+                <div class="page-heading">
+                    <p class="small-heading">LITTLE THINGS TO ENJOY</p>
+                    <h1>Activities 🎨</h1>
+                    <p>Find something fun to do at your own pace.</p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎧</div>
+                        <h3>Music Exchange</h3>
+                        <p>Share your favourite songs and playlists.</p>
+                        <button type="button" class="activity-btn">
+                            I'm Interested
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎬</div>
+                        <h3>Movie Night</h3>
+                        <p>Discover movies and share recommendations.</p>
+                        <button type="button" class="activity-btn">
+                            I'm Interested
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📷</div>
+                        <h3>Photo Sharing</h3>
+                        <p>Share little moments from your day.</p>
+                        <button type="button" class="activity-btn">
+                            I'm Interested
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MESSAGES -->
+
+            <section class="page-section" id="messages" hidden>
+
+                <div class="page-heading">
+                    <p class="small-heading">A LITTLE HELLO</p>
+                    <h1>Messages 💌</h1>
+                    <p>Your connection activity.</p>
+                </div>
+
+                <div class="message-box">
+                    <div class="message-icon">💌</div>
+                    <h2>Your little inbox</h2>
+                    <p>
+                        Messages and connection requests will appear here.
+                    </p>
+                    <p class="demo-note">
+                        This is a demonstration page. Real messaging
+                        requires a backend.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- FIND YOUR VIBE -->
+
+            <section class="page-section" id="vibe" hidden>
+
+                <div class="page-heading">
+                    <p class="small-heading">A LITTLE SELF-DISCOVERY</p>
+                    <h1>Find Your Vibe ✨</h1>
+                    <p>
+                        Answer six questions and discover your
+                        friendship personality.
+                    </p>
+                </div>
+
+                <form id="vibeForm">
+
+                    <div class="vibe-question">
+                        <h3>1. What's your perfect free afternoon?</h3>
+
+                        <label><input type="radio" name="q1" value="cozy" required>
+                            Reading a book or relaxing at home
+                        </label>
+                        <label><input type="radio" name="q1" value="creative">
+                            Listening to music or making something
+                        </label>
+                        <label><input type="radio" name="q1" value="adventurous">
+                            Exploring somewhere new
+                        </label>
+                        <label><input type="radio" name="q1" value="social">
+                            Spending time with close friends
+                        </label>
+                    </div>
+
+                    <div class="vibe-question">
+                        <h3>2. When meeting someone new, you usually...</h3>
+
+                        <label><input type="radio" name="q2" value="cozy" required>
+                            Smile and listen first
+                        </label>
+                        <label><input type="radio" name="q2" value="creative">
+                            Talk once you feel comfortable
+                        </label>
+                        <label><input type="radio" name="q2" value="adventurous">
+                            Ask questions and get curious
+                        </label>
+                        <label><input type="radio" name="q2" value="social">
+                            Start a fun conversation
+                        </label>
+                    </div>
+
+                    <div class="vibe-question">
+                        <h3>3. Choose your ideal hangout:</h3>
+
+                        <label><input type="radio" name="q3" value="cozy" required>
+                            A peaceful bookstore
+                        </label>
+                        <label><input type="radio" name="q3" value="creative">
+                            A cute café with music
+                        </label>
+                        <label><input type="radio" name="q3" value="adventurous">
+                            A nature walk or a new place
+                        </label>
+                        <label><input type="radio" name="q3" value="social">
+                            A movie or game night
+                        </label>
+                    </div>
+
+                    <div class="vibe-question">
+                        <h3>4. What do you enjoy sharing with people?</h3>
+
+                        <label><input type="radio" name="q4" value="cozy" required>
+                            Books and meaningful thoughts
+                        </label>
+                        <label><input type="radio" name="q4" value="creative">
+                            Music, art and playlists
+                        </label>
+                        <label><input type="radio" name="q4" value="adventurous">
+                            Photos and new experiences
+                        </label>
+                        <label><input type="radio" name="q4" value="social">
+                            Funny stories and memories
+                        </label>
+                    </div>
+
+                    <div class="vibe-question">
+                        <h3>5. What matters most in a friendship?</h3>
+
+                        <label><input type="radio" name="q5" value="cozy" required>
+                            Comfortable silence
+                        </label>
+                        <label><input type="radio" name="q5" value="creative">
+                            Deep conversations
+                        </label>
+                        <label><input type="radio" name="q5" value="adventurous">
+                            Trying new things together
+                        </label>
+                        <label><input type="radio" name="q5" value="social">
+                            Having fun and supporting each other
+                        </label>
+                    </div>
+
+                    <div class="vibe-question">
+                        <h3>6. Your ideal weekend looks like...</h3>
+
+                        <label><input type="radio" name="q6" value="cozy" required>
+                            Journaling and relaxing
+                        </label>
+                        <label><input type="radio" name="q6" value="creative">
+                            Creating a new playlist
+                        </label>
+                        <label><input type="radio" name="q6" value="adventurous">
+                            Exploring something new
+                        </label>
+                        <label><input type="radio" name="q6" value="social">
+                            Catching up with your favourite people
+                        </label>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Discover My Vibe ♡
+                    </button>
+
+                </form>
+
+                <div id="vibeResult" class="vibe-result" hidden>
+
+                    <p>Your friendship personality is...</p>
+                    <h2 id="vibeTitle"></h2>
+                    <p id="vibeDescription"></p>
+
+                    <div class="matching-people">
+                        <h3>Your potential friends ♡</h3>
+                        <p>People who share your kind of vibe.</p>
+                        <div id="matchingPeople"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY PROFILE -->
+
+            <section class="page-section" id="profile" hidden>
+
+                <div class="page-heading">
+                    <p class="small-heading">YOUR LITTLE CORNER</p>
+                    <h1>My Profile ♡</h1>
+                    <p>A little introduction to the person behind the screen.</p>
+                </div>
+
+                <div class="profile-layout">
+
+                    <!-- PROFILE EDITOR -->
+
+                    <div class="profile-editor">
+
+                        <h2>Create your profile ✿</h2>
+                        <p class="editor-description">
+                            Let people get to know the real you.
+                        </p>
+
+                        <div class="photo-upload">
+
+                            <img id="profilePreview"
+                                 src=""
+                                 alt="Profile picture"
+                                 class="profile-photo">
+
+                            <label for="profilePicture" class="upload-btn">
+                                + Add your picture
+                            </label>
+
+                            <input type="file" id="profilePicture"
+                                   accept="image/*" hidden>
+
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="form-group">
+                                <label for="profileName">Your name</label>
+                                <input type="text" id="profileName"
+                                       placeholder="What should people call you?"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileAge">Your age</label>
+                                <input type="number" id="profileAge"
+                                       placeholder="Enter your age"
+                                       min="13" max="100" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileLocation">Where are you from?</label>
+                                <input type="text" id="profileLocation"
+                                       placeholder="e.g. Kathmandu, Nepal">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileBio">About yourself</label>
+                                <textarea id="profileBio"
+                                    placeholder="Tell us a little about yourself..."
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileInterests">Your interests</label>
+                                <input type="text" id="profileInterests"
+                                       placeholder="Music, books, travelling...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profilePersonality">Your kind of vibe</label>
+                                <select id="profilePersonality">
+                                    <option value="">Choose your vibe</option>
+                                    <option>Quiet but friendly</option>
+                                    <option>Creative and curious</option>
+                                    <option>Shy at first, talkative later</option>
+                                    <option>Calm and peaceful</option>
+                                    <option>Funny in my own way</option>
+                                    <option>Just figuring myself out</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileLooking">What are you looking for?</label>
+                                <select id="profileLooking">
+                                    <option value="">Choose one</option>
+                                    <option>New friendships</option>
+                                    <option>Study partners</option>
+                                    <option>Quiet hangouts</option>
+                                    <option>People with similar interests</option>
+                                    <option>Someone to talk to</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="primary-btn">
+                                Save My Profile ♡
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- PROFILE PREVIEW -->
+
+                    <div class="profile-preview-card">
+
+                        <p class="preview-label">YOUR PROFILE PREVIEW</p>
+
+                        <div class="preview-photo-area">
+                            <img id="previewImage"
+                                 src=""
+                                 alt="Profile preview"
+                                 class="preview-photo">
+                        </div>
+
+                        <h2 id="previewName">Your Name</h2>
+                        <p id="previewAge">Your age</p>
+                        <p id="previewLocation">Your location</p>
+
+                        <div class="preview-divider"></div>
+
+                        <h3>A little about me ✿</h3>
+                        <p id="previewBio">Your introduction will appear here.</p>
+
+                        <h3>Things I love ♡</h3>
+                        <p id="previewInterests">Your interests will appear here.</p>
+
+                        <h3>My vibe ☁</h3>
+                        <p id="previewPersonality">Not selected yet</p>
+
+                        <h3>Here to find ✨</h3>
+                        <p id="previewLooking">Not selected yet</p>
+
+                        <div class="preview-footer">
+                            Made with love at Soft Spot ♡
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                Made with love at Soft Spot ♡
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
